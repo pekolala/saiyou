@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;900&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -16,12 +16,22 @@
     <header class="header">
         <div class="header-inner">
             <h1 class="logo">
-                <a href="#">
-                    <span class="logo-sub">炭火づくし割烹</span>
-                    <span class="logo-main">縁 -EN-</span>
+                <a href="#hero" aria-label="炭火づくし割烹 縁 -EN- トップへ">
+                    <span class="logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2.2"/>
+                            <circle cx="28.5" cy="11.5" r="3" fill="#b8332a"/>
+                            <text x="20" y="25.5" font-family="'Shippori Mincho', serif" font-size="16" font-weight="600" fill="#f7f2e8" text-anchor="middle">縁</text>
+                        </svg>
+                    </span>
+                    <span class="logo-text">
+                        <span class="logo-sub">炭火づくし割烹</span>
+                        <span class="logo-main">縁 -EN-</span>
+                    </span>
                 </a>
             </h1>
-            <nav class="nav">
+
+            <nav class="nav" aria-label="メインナビゲーション">
                 <ul class="nav-list">
                     <li><a href="#message">大将の想い</a></li>
                     <li><a href="#about">こだわり</a></li>
@@ -30,47 +40,94 @@
                     <li><a href="#recruit">募集要項</a></li>
                 </ul>
             </nav>
-            <a href="#recruit" class="btn-entry-header">エントリー</a>
-            
-            <button class="hamburger" id="js-hamburger">
+
+            <a href="#recruit" class="btn-entry-header">
+                <span>エントリー</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+
+            <button class="hamburger" id="js-hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-mobile-nav">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
-        
-        <nav class="mobile-nav" id="js-mobile-nav">
-            <ul class="mobile-nav-list">
-                <li><a href="#message" class="js-nav-link">大将の想い</a></li>
-                <li><a href="#about" class="js-nav-link">こだわり</a></li>
-                <li><a href="#work" class="js-nav-link">仕事と人</a></li>
-                <li><a href="#atmosphere" class="js-nav-link">働く環境</a></li>
-                <li><a href="#recruit" class="js-nav-link">募集要項</a></li>
-            </ul>
+
+        <nav class="mobile-nav" id="js-mobile-nav" aria-label="モバイルナビゲーション">
+            <div class="mobile-nav-inner">
+                <ul class="mobile-nav-list">
+                    <li><a href="#message" class="js-nav-link">大将の想い</a></li>
+                    <li><a href="#about" class="js-nav-link">こだわり</a></li>
+                    <li><a href="#work" class="js-nav-link">仕事と人</a></li>
+                    <li><a href="#atmosphere" class="js-nav-link">働く環境</a></li>
+                    <li><a href="#recruit" class="js-nav-link">募集要項</a></li>
+                </ul>
+                <div class="mobile-nav-cta">
+                    <a href="#recruit" class="btn-mobile-entry js-nav-link">募集要項・エントリーへ</a>
+                    <p class="mobile-nav-tel">お電話でのご応募：03-XXXX-XXXX（14:00以降）</p>
+                </div>
+            </div>
         </nav>
     </header>
 
     <main>
         <section id="hero" class="hero">
-            <div class="hero-bg"></div>
-            <div class="hero-content">
-                <h2 class="hero-copy">
-                    <span class="hero-copy-line delay-1">未経験から、</span>
-                    <span class="hero-copy-line delay-2">本物の味と粋な心を</span>
-                    <span class="hero-copy-line delay-3">学ぶ。</span>
-                </h2>
-                <div class="hero-scroll">
-                    <span>SCROLL</span>
-                    <div class="hero-scroll-line"></div>
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <div class="hero-inner container">
+                <div class="hero-meta">
+                    <span class="hero-badge">六本木・個人経営の炭火割烹｜採用情報</span>
+                    <ul class="hero-highlights" aria-label="募集の主な条件">
+                        <li>
+                            <span class="hero-hl-label">アルバイト</span>
+                            <span class="hero-hl-val">時給 1,300円〜</span>
+                        </li>
+                        <li>
+                            <span class="hero-hl-label">正社員（見習い）</span>
+                            <span class="hero-hl-val">月給 25万円〜</span>
+                        </li>
+                        <li>
+                            <span class="hero-hl-label">シフト・待遇</span>
+                            <span class="hero-hl-val">週2日〜・まかない無料</span>
+                        </li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a href="#recruit" class="btn-hero-primary">
+                            <span>募集要項を見る</span>
+                            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#message" class="btn-hero-secondary">大将の想いを読む</a>
+                    </div>
                 </div>
+
+                <div class="hero-content">
+                    <h2 class="hero-copy">
+                        <span class="hero-copy-line delay-1">未経験から、</span>
+                        <span class="hero-copy-line delay-2">本物の味と粋な心を</span>
+                        <span class="hero-copy-line delay-3">学ぶ。</span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="hero-scroll" aria-hidden="true">
+                <span>SCROLL</span>
+                <div class="hero-scroll-line"></div>
             </div>
         </section>
 
-        <section id="message" class="section message">
+        <section id="message" class="section section--light message">
             <div class="container">
                 <div class="message-inner">
                     <div class="message-img-wrapper fade-in">
-                        <img src="images/message.webp" alt="割烹着の大将" class="message-img">
+                        <div class="photo-frame">
+                            <img src="images/message.webp" alt="割烹着の大将" class="message-img">
+                        </div>
+                        <p class="photo-caption">炭火づくし割烹 縁 -EN- 店主</p>
                     </div>
                     <div class="message-text fade-in fade-in-up">
                         <h3 class="section-title vert-title">
@@ -78,102 +135,193 @@
                             <span class="ja">大将の想い</span>
                         </h3>
                         <div class="message-body">
-                            <p class="lead"><span class="inline-block">「美味しい」の先にある、</span><br class="pc-only"><span class="inline-block">人のご縁を紡ぐ場所。</span></p>
-                            <p>
-                                <span class="inline-block">はじめまして。</span><span class="inline-block">「炭火づくし割烹 縁 -EN-」の店主です。</span><br><br>
-                                <span class="inline-block">私たちが大切にしているのは、</span><span class="inline-block">ただ美味しい料理を出すことだけではありません。</span><br class="sp-only">
-                                <span class="inline-block">カウンター越しのお客様との会話、</span><span class="inline-block">居心地の良い空間、</span><span class="inline-block">そして「また来るよ」という笑顔。</span><br class="pc-only">
-                                <span class="inline-block">それらすべてが合わさって、</span><span class="inline-block">初めて私たちの目指す「粋な店」になります。</span><br><br>
-                                <span class="inline-block">包丁を握ったことがなくても大丈夫です。</span><br class="pc-only">
-                                <span class="inline-block">必要なのは、</span><span class="inline-block">人を喜ばせたいという真っ直ぐな心だけ。</span><br class="pc-only">
-                                <span class="inline-block">技術は私が、</span><span class="inline-block">一から丁寧に教えます。</span><br class="pc-only">
-                                <span class="inline-block">小さな個人店だからこそ、</span><span class="inline-block">マニュアルにはない「本物の商売」が学べるはずです。</span>
+                            <p class="lead">
+                                <span class="inline-block">「うまかった、また来るよ」</span><br class="pc-only">
+                                <span class="inline-block">その一言が、いちばんのご馳走。</span>
                             </p>
-                            <p class="signature">店主</p>
+                            <div class="body-copy">
+                                <p>
+                                    はじめまして。「炭火づくし割烹 縁 -EN-」の店主です。
+                                </p>
+                                <p>
+                                    うちが大事にしているのは、ただ美味しい料理を出すことだけじゃありません。カウンター越しに交わす何気ない会話、肩の力がふっと抜ける居心地、そして帰り際の「また来るよ」という笑顔。その全部がそろって、ようやく気持ちのいい「粋な店」になると思っています。
+                                </p>
+                                <p>
+                                    包丁を握ったことがなくても、飲食が初めてでも構いません。最初は「人を喜ばせたいな」という真っ直ぐな気持ちがあれば十分です。炭の起こし方から包丁の使い方、お客様との間合いまで、隣で一つずつ教えます。
+                                </p>
+                                <p>
+                                    小さな個人店だからこそ、マニュアル通りの作業ではなく、顔が見える商売の面白さを味わってもらえるはずです。
+                                </p>
+                            </div>
+                            <div class="signature">
+                                <span class="signature-role">炭火づくし割烹 縁 -EN-</span>
+                                <span class="signature-name">店主</span>
+                                <span class="signature-seal" aria-hidden="true">縁</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="section about">
+        <section id="about" class="section section--dark about">
             <div class="container">
                 <div class="section-header fade-in">
                     <h3 class="section-title">
                         <span class="en">Our Passion</span>
-                        <span class="ja">こだわり</span>
+                        <span class="ja">縁 -EN- のこだわり</span>
                     </h3>
+                    <p class="section-lead">小さな個人店だからこそ大切にしている、三つのこと。</p>
                 </div>
                 <div class="about-grid">
-                    <div class="about-item fade-in fade-in-up">
-                        <div class="about-num">01</div>
+                    <article class="about-item fade-in fade-in-up">
+                        <div class="about-item-top">
+                            <span class="about-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                                    <path d="M12 2.75c1.5 2.4 4.75 4.9 4.75 9.1a4.75 4.75 0 1 1-9.5 0c0-1.65.62-3.2 1.55-4.45.28 1.2 1.05 2.05 2 2.4-.35-2.65.1-5.1 1.2-7.05Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                    <path d="M6 20.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <span class="about-num">01</span>
+                        </div>
                         <h4 class="about-title">炭火と旬の食材</h4>
                         <p class="about-text">
-                            毎朝市場で直接目利きした旬の魚介と、厳選された地鶏。それらを最高の状態で提供するため、備長炭の強火で一気に焼き上げます。食材の声を聞き、火と対話する技術が身につきます。
+                            毎朝、市場へ足を運んで目利きした旬の魚介と地鶏。余計な手は加えず、備長炭の強い火で一気に焼き上げます。素材の良さを見極める目と、火加減を体で覚える感覚が自然と身につきます。
                         </p>
-                    </div>
-                    <div class="about-item fade-in fade-in-up delay-1">
-                        <div class="about-num">02</div>
+                    </article>
+
+                    <article class="about-item fade-in fade-in-up delay-1">
+                        <div class="about-item-top">
+                            <span class="about-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                                    <path d="M4 20 20 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                    <rect x="6.5" y="11.5" width="5" height="3.2" rx="1.2" transform="rotate(-45 6.5 11.5)" stroke="currentColor" stroke-width="1.5"/>
+                                    <rect x="11.5" y="6.5" width="5" height="3.2" rx="1.2" transform="rotate(-45 11.5 6.5)" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </span>
+                            <span class="about-num">02</span>
+                        </div>
                         <h4 class="about-title">炭火づくしというこだわり</h4>
                         <p class="about-text">
-                            伝統的な和食の技法をベースにしながらも、炭火を使った料理をふんだんに取り入れています。洋の素材を組み合わせたり、遊び心のある串を打ったり。あなたのアイデアが新メニューになることもあります。
+                            和食の基本はしっかり守りつつ、炭火の魅力を引き出す一皿を自由に工夫しています。洋の食材を合わせたり、遊び心のある串を打ったり。「これ焼いたら美味しそう」というあなたのアイデアが、新メニューになることもあります。
                         </p>
-                    </div>
-                    <div class="about-item fade-in fade-in-up delay-2">
-                        <div class="about-num">03</div>
+                    </article>
+
+                    <article class="about-item fade-in fade-in-up delay-2">
+                        <div class="about-item-top">
+                            <span class="about-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                                    <path d="M6.5 5.5h11l-.9 5.3a4.6 4.6 0 0 1-4.6 3.9 4.6 4.6 0 0 1-4.6-3.9L6.5 5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                    <path d="M12 14.7v4.8M8.5 19.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <span class="about-num">03</span>
+                        </div>
                         <h4 class="about-title">粋な接客</h4>
                         <p class="about-text">
-                            お客様のグラスの空き具合、会話のトーン、その日の気分。それらを察知して先回りする「粋な接客」こそが当店の要です。マニュアルのない、人間力で勝負する接客スキルが磨かれます。
+                            グラスの減り具合や会話のテンポ、その日のちょっとした表情。言葉にされる前にそっと気づいて動けるのが、うちの目指す「粋な接客」です。決まりきった台本はないので、自分なりの気配りを伸び伸びと磨けます。
                         </p>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="work" class="section work">
+        <section id="work" class="section section--light work">
             <div class="container">
                 <div class="work-inner">
                     <div class="work-text fade-in fade-in-up">
                         <h3 class="section-title vert-title">
-                            <span class="en">Work & Staff</span>
+                            <span class="en">Work &amp; Staff</span>
                             <span class="ja">仕事と人</span>
                         </h3>
                         <div class="work-body">
-                            <h4 class="work-subtitle"><span class="inline-block">笑顔の連鎖をつくる仕事。</span></h4>
-                            <p>
-                                <span class="inline-block">営業中は常に</span><span class="inline-block">活気に溢れています。</span><br class="sp-only">
-                                <span class="inline-block">ホールスタッフは、</span><span class="inline-block">ただ料理を運ぶだけでなく、</span><span class="inline-block">料理のこだわりをお伝えしたり、</span><span class="inline-block">お酒の提案をしたり。</span><br class="sp-only">
-                                <span class="inline-block">厨房と息を合わせて、</span><span class="inline-block">最高のタイミングで</span><span class="inline-block">お料理をお出しします。</span><br><br>
-                                <span class="inline-block">未経験から始めたスタッフも、</span><span class="inline-block">今では常連様から</span><span class="inline-block">名前で呼ばれる</span><span class="inline-block">看板スタッフに成長しています。</span><br class="sp-only">
-                                <span class="inline-block">失敗を恐れず、</span><span class="inline-block">まずは元気な挨拶から</span><span class="inline-block">始めましょう。</span>
-                            </p>
+                            <h4 class="work-subtitle">常連さんに名前で呼ばれる、距離の近さ。</h4>
+                            <div class="body-copy">
+                                <p>
+                                    のれんを掛ければ、店内は一気に活気づきます。ホールは料理を運ぶだけでなく、「今日の焼き魚、脂がのってますよ」と一言添えたり、好みに合わせてお酒をおすすめしたり。厨房と声を掛け合いながら、一番美味しい瞬間に一皿を届けます。
+                                </p>
+                                <p>
+                                    未経験から入ったスタッフも、今では常連さんに名前で呼ばれる頼もしい看板スタッフになりました。最初から完璧じゃなくて大丈夫。失敗を恐れず、まずは元気な「いらっしゃいませ」から一緒に始めましょう。
+                                </p>
+                            </div>
+                            <div class="role-cards">
+                                <div class="role-card">
+                                    <span class="role-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                                            <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+                                            <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="role-card-title">ホールスタッフ</p>
+                                        <p class="role-card-desc">接客・オーダー・配膳・ドリンク作成・会計など</p>
+                                    </div>
+                                </div>
+                                <div class="role-card">
+                                    <span class="role-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                                            <path d="M4 19 17.5 5.5c1.5 1.5 1.5 4 0 5.5L9.5 19H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                            <path d="M14 14.5 19.5 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="role-card-title">キッチン調理補助</p>
+                                        <p class="role-card-desc">仕込み・盛り付け・洗い場から焼き場・刺し場へ</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="work-img-wrapper fade-in">
-                        <img src="images/staff.webp" alt="笑顔で接客するスタッフ" class="work-img">
+                        <div class="photo-frame">
+                            <img src="images/staff.webp" alt="笑顔で接客するスタッフ" class="work-img">
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="atmosphere" class="section atmosphere">
+        <section id="atmosphere" class="section section--linen atmosphere">
             <div class="container">
                 <div class="atmosphere-inner">
                     <div class="atmosphere-img-wrapper fade-in">
-                        <img src="images/atmosphere.webp" alt="木の温もりのあるお洒落なカウンター席" class="atmosphere-img">
+                        <div class="photo-frame">
+                            <img src="images/atmosphere.webp" alt="木の温もりのあるお洒落なカウンター席" class="atmosphere-img">
+                        </div>
                     </div>
                     <div class="atmosphere-text fade-in fade-in-up">
                         <h3 class="section-title">
                             <span class="en">Atmosphere</span>
                             <span class="ja">働く環境</span>
                         </h3>
-                        <p class="atmosphere-desc">
-                            <span class="inline-block">木の温もりと、</span><span class="inline-block">ほどよい暗さが落ち着く</span><span class="inline-block">大人の空間。</span><br class="sp-only">
-                            <span class="inline-block">カウンター越しに</span><span class="inline-block">お客様の顔が見える、</span><span class="inline-block">オープンな厨房です。</span><br><br>
-                            <span class="inline-block">営業後の「まかない」は、</span><span class="inline-block">スタッフの楽しみの一つ。</span><br class="sp-only">
-                            <span class="inline-block">美味しいものを食べて</span><span class="inline-block">味覚を鍛えることも、</span><span class="inline-block">大切な修行です。</span><br class="sp-only">
-                            <span class="inline-block">小さなお店だからこそ、</span><span class="inline-block">スタッフ同士の距離が近く、</span><span class="inline-block">家族のような温かい雰囲気で</span><span class="inline-block">働けます。</span>
-                        </p>
+                        <div class="body-copy atmosphere-desc">
+                            <p>
+                                木のカウンターにやわらかな照明が落ちる、落ち着いた大人の空間。カウンター越しにお客様の顔が見えるオープンな厨房なので、「美味しい！」という表情がすぐ目の前で伝わってきます。
+                            </p>
+                            <p>
+                                営業後の「まかない」は、みんなの密かな楽しみ。その日の食材で作る絶品まかないを囲みながら、たわいない話で盛り上がる時間は個人店ならではの良さです。美味しいものを食べて味覚を鍛えることも、大切な修行のひとつ。少人数だからこそスタッフ同士の距離が近く、気兼ねなく相談し合える温かい雰囲気です。
+                            </p>
+                        </div>
+                        <ul class="atmosphere-points">
+                            <li>
+                                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                                    <path d="M4 10.5 8 14.5 16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>お客様との距離が近いオープンカウンター</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                                    <path d="M4 10.5 8 14.5 16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>営業後は無料の絶品まかない付き</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                                    <path d="M4 10.5 8 14.5 16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>個人店ならではの風通しのよさ</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -186,51 +334,115 @@
                         <span class="en">Requirements</span>
                         <span class="ja">募集要項</span>
                     </h3>
-                    <p class="recruit-lead"><span class="inline-block">共に「縁」を紡いでくれる</span><span class="inline-block">仲間をお待ちしています。</span></p>
+                    <p class="recruit-lead">少しでも気になったら、まずはお店を見に来る感覚でお話ししませんか。</p>
                 </div>
-                
+
+                <div class="recruit-summary fade-in fade-in-up" aria-label="募集条件のポイント">
+                    <div class="summary-card">
+                        <span class="summary-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M9.5 8.5 12 12l2.5-3.5M12 12v4.5M9.5 13h5M9.5 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <p class="summary-label">アルバイト給与</p>
+                        <p class="summary-value">時給 1,300円〜</p>
+                        <p class="summary-sub">22時以降25%UP・昇給あり</p>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                                <rect x="4" y="6.5" width="16" height="12.5" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M4 11.5h16" stroke="currentColor" stroke-width="1.6"/>
+                            </svg>
+                        </span>
+                        <p class="summary-label">正社員（見習い）</p>
+                        <p class="summary-value">月給 25万円〜</p>
+                        <p class="summary-sub">経験考慮・賞与あり</p>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <p class="summary-label">勤務シフト</p>
+                        <p class="summary-value">週2日・1日4h〜</p>
+                        <p class="summary-sub">15:00〜24:00・終電考慮</p>
+                    </div>
+                    <div class="summary-card">
+                        <span class="summary-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                                <path d="M5 13h14a6.5 6.5 0 0 1-14 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                <path d="M9 19.5h6M9 9.5c0-1 .8-1.5.8-2.5M12 9.5c0-1 .8-1.5.8-2.5M15 9.5c0-1 .8-1.5.8-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <p class="summary-label">うれしい待遇</p>
+                        <p class="summary-value">まかない無料</p>
+                        <p class="summary-sub">交通費全額支給・髪型自由</p>
+                    </div>
+                </div>
+
                 <div class="req-table-wrapper fade-in fade-in-up">
                     <table class="req-table">
                         <tbody>
                             <tr>
                                 <th>募集職種</th>
                                 <td>
-                                    <span class="tag">アルバイト</span>
-                                    <span class="tag">正社員（見習い）</span><br>
-                                    ホールスタッフ / キッチン調理補助
+                                    <div class="tag-group">
+                                        <span class="tag">アルバイト</span>
+                                        <span class="tag tag--outline">正社員（見習い）</span>
+                                    </div>
+                                    <p class="req-main-text">ホールスタッフ / キッチン調理補助</p>
                                 </td>
                             </tr>
                             <tr>
                                 <th>仕事内容</th>
                                 <td>
-                                    【ホール】接客、オーダー、配膳、ドリンク作成、会計など<br>
-                                    【キッチン】仕込み手伝い、盛り付け、洗い場からスタートし、徐々に焼き場や刺し場を教えます。
+                                    <ul class="req-list">
+                                        <li><strong>【ホール】</strong>接客、オーダー、配膳、ドリンク作成、会計など</li>
+                                        <li><strong>【キッチン】</strong>仕込み手伝い、盛り付け、洗い場からスタートし、徐々に焼き場や刺し場を教えます。</li>
+                                    </ul>
                                 </td>
                             </tr>
                             <tr>
                                 <th>給与</th>
                                 <td>
-                                    アルバイト：時給1,300円〜（22時以降25%UP、昇給あり）<br>
-                                    正社員：月給25万円〜（経験・能力を考慮、賞与あり）
+                                    <ul class="req-list">
+                                        <li><strong>アルバイト：</strong>時給1,300円〜（22時以降25%UP、昇給あり）</li>
+                                        <li><strong>正社員：</strong>月給25万円〜（経験・能力を考慮、賞与あり）</li>
+                                    </ul>
                                 </td>
                             </tr>
                             <tr>
                                 <th>勤務時間</th>
-                                <td>15:00〜24:00 の間でシフト制（週2日、1日4時間〜OK）<br>※終電考慮します。</td>
+                                <td>
+                                    <p>15:00〜24:00 の間でシフト制（週2日、1日4時間〜OK）</p>
+                                    <p class="req-note">※終電考慮します。</p>
+                                </td>
                             </tr>
                             <tr>
                                 <th>資格・対象</th>
                                 <td>
-                                    未経験者大歓迎！学歴・年齢不問。<br>
-                                    ・美味しいものが好きな方<br>
-                                    ・人と接するのが好きな方<br>
-                                    ・将来自分のお店を持ちたい方
+                                    <p class="req-main-text">未経験者大歓迎！学歴・年齢不問。</p>
+                                    <ul class="req-bullet-list">
+                                        <li>美味しいものが好きな方</li>
+                                        <li>人と接するのが好きな方</li>
+                                        <li>将来自分のお店を持ちたい方</li>
+                                    </ul>
                                 </td>
                             </tr>
                             <tr>
                                 <th>待遇・福利厚生</th>
                                 <td>
-                                    交通費全額支給 / まかない無料（絶品です！） / 制服貸与 / 髪型自由（清潔感があればOK）/ 社員登用制度あり
+                                    <div class="benefit-pills">
+                                        <span>交通費全額支給</span>
+                                        <span>まかない無料（絶品です！）</span>
+                                        <span>制服貸与</span>
+                                        <span>髪型自由（清潔感があればOK）</span>
+                                        <span>社員登用制度あり</span>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>
@@ -240,12 +452,23 @@
                 <div class="entry-area fade-in fade-in-up">
                     <a href="#" class="btn-entry-large">
                         <span class="btn-text">WEBからエントリーする</span>
-                        <span class="btn-icon"></span>
+                        <span class="btn-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                                <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
                     </a>
-                    <p class="entry-note">
-                        ※お電話（03-XXXX-XXXX / 14:00以降）でのご応募・ご質問も受け付けております。<br>
-                        「採用サイトを見た」とお伝えください。
-                    </p>
+                    <div class="entry-phone-box">
+                        <span class="entry-phone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                                <path d="M5.5 4.5h3.2l1.4 3.8-1.9 1.4a11 11 0 0 0 6.1 6.1l1.4-1.9 3.8 1.4v3.2a1.5 1.5 0 0 1-1.5 1.5A14.5 14.5 0 0 1 4 6a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <p class="entry-note">
+                            ※お電話（<strong>03-XXXX-XXXX</strong> / 14:00以降）でのご応募・ご質問も受け付けております。<br>
+                            「採用サイトを見た」とお伝えください。
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -259,10 +482,21 @@
                         <span class="logo-sub">炭火づくし割烹</span>
                         <span class="logo-main">縁 -EN-</span>
                     </h2>
-                    <p class="footer-address">
-                        〒106-0032 東京都港区六本木X-X-X<br>
-                        TEL: 03-XXXX-XXXX
-                    </p>
+                    <address class="footer-address">
+                        <p class="footer-address-line">
+                            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                                <path d="M10 17.5s5.5-4.8 5.5-9a5.5 5.5 0 1 0-11 0c0 4.2 5.5 9 5.5 9Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="8.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <span>〒106-0032 東京都港区六本木X-X-X</span>
+                        </p>
+                        <p class="footer-address-line">
+                            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                                <path d="M4.5 3.75h2.7l1.2 3.1-1.6 1.2a9.2 9.2 0 0 0 5.1 5.1l1.2-1.6 3.1 1.2v2.7a1.25 1.25 0 0 1-1.25 1.25A12 12 0 0 1 3.25 5 1.25 1.25 0 0 1 4.5 3.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                            <span>TEL: 03-XXXX-XXXX</span>
+                        </p>
+                    </address>
                 </div>
                 <div class="footer-links">
                     <ul>

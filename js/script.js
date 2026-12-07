@@ -1,17 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     /* ==========================================================================
        Header Scroll Effect
        ========================================================================== */
     const header = document.querySelector('.header');
-    
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
+
+    const updateHeaderState = () => {
+        if (!header) return;
+        if (window.scrollY > 40) {
             header.classList.add('is-scrolled');
         } else {
             header.classList.remove('is-scrolled');
         }
-    });
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
 
     /* ==========================================================================
        Hamburger Menu
@@ -20,37 +24,55 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileNav = document.getElementById('js-mobile-nav');
     const navLinks = document.querySelectorAll('.js-nav-link');
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('is-active');
-        mobileNav.classList.toggle('is-active');
-    });
+    const setMenuOpen = (isOpen) => {
+        if (!hamburger || !mobileNav) return;
+        hamburger.classList.toggle('is-active', isOpen);
+        mobileNav.classList.toggle('is-active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        hamburger.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+        document.body.classList.toggle('no-scroll', isOpen);
+    };
 
-    // メニューリンクをクリックしたらメニューを閉じる
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('is-active');
-            mobileNav.classList.remove('is-active');
+    if (hamburger && mobileNav) {
+        hamburger.addEventListener('click', () => {
+            const willOpen = !hamburger.classList.contains('is-active');
+            setMenuOpen(willOpen);
         });
-    });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                setMenuOpen(false);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileNav.classList.contains('is-active')) {
+                setMenuOpen(false);
+            }
+        });
+    }
 
     /* ==========================================================================
        Smooth Scroll
        ========================================================================== */
     const smoothScrollLinks = document.querySelectorAll('a[href^="#"]');
-    
+
     smoothScrollLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
+        link.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
+            if (!targetId || targetId === '#') {
+                e.preventDefault();
+                return;
+            }
+
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                const headerHeight = document.querySelector('.header').offsetHeight;
-                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-                
+                e.preventDefault();
+                const headerHeight = header ? header.offsetHeight : 0;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
+
                 window.scrollTo({
-                    top: targetPosition,
+                    top: Math.max(0, targetPosition),
                     behavior: 'smooth'
                 });
             }
@@ -61,24 +83,28 @@ document.addEventListener('DOMContentLoaded', () => {
        Scroll Animation (Fade In)
        ========================================================================== */
     const fadeElements = document.querySelectorAll('.fade-in');
-    
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -10% 0px', // 画面の下から10%入ったところで発火
-        threshold: 0
-    };
 
-    const fadeObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target); // 一度発火したら監視を解除
-            }
+    if ('IntersectionObserver' in window) {
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -8% 0px',
+            threshold: 0
+        };
+
+        const fadeObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => {
+            fadeObserver.observe(el);
         });
-    }, observerOptions);
-
-    fadeElements.forEach(el => {
-        fadeObserver.observe(el);
-    });
+    } else {
+        fadeElements.forEach(el => el.classList.add('is-visible'));
+    }
 
 });
