@@ -64,8 +64,21 @@ body {
     letter-spacing: 0.04em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    word-break: auto-phrase;
+    line-break: strict;
+    overflow-wrap: break-word;
     overflow-x: hidden;
+}
+
+h1, h2, h3, h4, dt {
+    word-break: auto-phrase;
+    line-break: strict;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+p, li, dd, td {
+    line-break: strict;
+    overflow-wrap: break-word;
 }
 
 body.no-scroll {
@@ -324,6 +337,7 @@ address {
     font-weight: 500;
     letter-spacing: 0.08em;
     border-radius: var(--radius-sm);
+    white-space: nowrap;
 }
 
 .btn-entry-header:hover {
@@ -437,6 +451,7 @@ address {
     font-size: 0.95rem;
     letter-spacing: 0.08em;
     border-radius: var(--radius-sm);
+    white-space: nowrap;
 }
 
 .mobile-nav-tel {
@@ -593,6 +608,7 @@ address {
     letter-spacing: 0.08em;
     border-radius: var(--radius-sm);
     box-shadow: 0 8px 20px rgba(184, 51, 42, 0.35);
+    white-space: nowrap;
 }
 
 .btn-hero-primary:hover {
@@ -613,6 +629,7 @@ address {
     letter-spacing: 0.06em;
     border-radius: var(--radius-sm);
     backdrop-filter: blur(6px);
+    white-space: nowrap;
 }
 
 .btn-hero-secondary:hover {
@@ -1138,6 +1155,7 @@ address {
     overflow: hidden;
     border-radius: var(--radius-sm);
     box-shadow: 0 12px 28px rgba(184, 51, 42, 0.35);
+    white-space: nowrap;
 }
 
 .btn-entry-large::before {
@@ -1313,8 +1331,13 @@ address {
 /* ==========================================================================
    Responsive Line Break Utilities
    ========================================================================== */
+.ib,
 .inline-block {
     display: inline-block;
+}
+
+.pc-br {
+    display: inline;
 }
 
 .pc-only {
@@ -1323,6 +1346,69 @@ address {
 
 .sp-only {
     display: inline;
+}
+
+@media screen and (max-width: 640px) {
+    .pc-br {
+        display: none;
+    }
+
+    .hero-badge {
+        font-size: 0.73rem;
+        padding: 6px 12px;
+        letter-spacing: 0.06em;
+    }
+
+    .hero-highlights {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 10px;
+        padding: 14px;
+    }
+
+    .hero-highlights li:last-child {
+        grid-column: 1 / -1;
+        padding-top: 10px;
+        border-top: 1px solid rgba(240, 235, 226, 0.12);
+    }
+
+    .hero-actions {
+        width: 100%;
+    }
+
+    .btn-hero-primary,
+    .btn-hero-secondary {
+        flex: 1 1 auto;
+        padding: 13px 16px;
+        font-size: 0.86rem;
+    }
+
+    .lead {
+        font-size: clamp(1.18rem, 4.8vw, 1.35rem);
+    }
+
+    .summary-card {
+        padding: 16px 10px;
+    }
+
+    .summary-value {
+        font-size: 0.98rem;
+        white-space: nowrap;
+    }
+
+    .summary-sub {
+        font-size: 0.72rem;
+    }
+
+    .btn-entry-large {
+        padding: 18px 20px;
+        font-size: 1.02rem;
+        gap: 10px;
+    }
+
+    .entry-phone-box {
+        width: 100%;
+        padding: 14px 16px;
+    }
 }
 
 /* ==========================================================================
